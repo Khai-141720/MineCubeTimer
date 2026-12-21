@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MineCube Timer — hướng dẫn</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:20px 16px 60px;background:#14181c;color:#dfe6ea;
+     font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+     -webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:23px;line-height:1.3;margin:34px 0 12px;color:#facc49;
+   border-bottom:3px solid #0a0d0f;padding-bottom:8px}
+h1:first-child{margin-top:0}
+h2{font-size:18px;margin:26px 0 10px;color:#62b152}
+h3{font-size:16px;margin:20px 0 8px;color:#facc49}
+p{margin:10px 0}
+strong{color:#fff}
+em{color:#b9c4cc}
+a{color:#5cbfc9;text-decoration:none;border-bottom:1px solid rgba(92,191,201,.4)}
+code{background:#272d32;border:1px solid #39434a;border-radius:3px;
+     padding:1px 5px;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#facc49}
+pre{background:#0f1216;border:2px solid #0a0d0f;border-left:4px solid #62b152;
+    border-radius:4px;padding:12px;overflow-x:auto;margin:14px 0}
+pre code{background:none;border:none;padding:0;color:#cdd8de;font-size:12.5px;line-height:1.55;white-space:pre}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid #39434a;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#272d32;color:#facc49;font-weight:700;white-space:nowrap}
+tr:nth-child(even) td{background:rgba(39,45,50,.45)}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+hr{border:none;border-top:2px solid #272d32;margin:26px 0}
+blockquote{margin:12px 0;padding:10px 14px;background:#272d32;border-left:4px solid #facc49;color:#cfd8dd}
+</style></head>
+<body><div class="wrap">
+<h1>MineCube Timer — đồng hồ bấm giờ + trình giải Rubik kiểu Minecraft</h1>
+<p><strong>Một file HTML duy nhất, chạy trên iPhone 14 không cần Mac, không cần Xcode, không cần tài khoản Apple, không hết hạn sau 7 ngày.</strong></p>
+<p><code>MineCubeTimer.html</code> (~105 KB, mọi thứ nằm trong một file) gồm:</p>
+<table><thead><tr><th>Nhóm</th><th>Tính năng</th></tr></thead><tbody><tr><td>⏱️ Đồng hồ</td><td>Giữ 0,3s → đỏ → lục bảo → thả tay chạy → chạm dừng. Chế độ 2 ngón chống bấm nhầm. <strong>Kéo để xoay hướng nhìn</strong></td></tr><tr><td>🎲 Scramble</td><td>20 nước đúng luật WCA, khối 3D xoay theo từng nước</td></tr><tr><td>🧊 <strong>Trình giải</strong></td><td><strong>Nhập 54 nhãn màu của khối thật → chọn CFOP / Roux / FMC</strong>, xem từng bước, phát tự động</td></tr><tr><td>📖 <strong>Hướng dẫn giải</strong></td><td>Giải thích từng bước và từng thuật toán (Sune, T-perm, A-perm, M2 U2 M2…), bảng 7 cách giải khác, giải thử chính scramble đang có</td></tr><tr><td>📊 Thống kê</td><td>PB, Ao5, Ao12, best-Ao, mean chuẩn WCA (DNF/+2 tính đúng), lưu bằng localStorage</td></tr><tr><td>🏆 Gamification</td><td>Gỗ → Đá → Sắt → Vàng → Kim Cương → Netherite + 5 huy hiệu thời gian</td></tr><tr><td>📁 Dữ liệu</td><td><strong>Phiên giải</strong> (đặt tên, lưu, mở lại) + xuất/nhập <strong>JSON và CSV</strong></td></tr><tr><td>📴 Offline</td><td>Service worker: mất mạng, máy bay vẫn bấm giờ và lưu được</td></tr></tbody></table>
+<hr>
+<h1>1. Cài lên iPhone 14 (3 phút, không cần máy tính)</h1>
+<p>Safari chỉ cho "Thêm vào màn hình chính" với trang <code>https://</code>, nên cần đưa file lên chỗ host miễn phí — làm được ngay trên iPhone.</p>
+<h3>Cách A — GitHub Pages (miễn phí, vĩnh viễn, khuyên dùng)</h3>
+<ol>
+<li>Đưa <code>MineCubeTimer.html</code> + <code>icon-180.png</code> sang iPhone (AirDrop / email / Zalo / Google Drive).</li>
+<li>Safari → <code>github.com</code> → đăng nhập → <strong>+</strong> → <strong>New repository</strong> → tên <code>minecube</code> → <strong>Public</strong> → <strong>Create</strong>.</li>
+<li><strong>Add file</strong> → <strong>Upload files</strong> → chọn 2 file → <strong>Commit changes</strong>.</li>
+<li><strong>Settings</strong> → <strong>Pages</strong> → <em>Source</em>: <strong>Deploy from a branch</strong> → Branch <strong>main</strong>, thư mục <strong>/ (root)</strong> → <strong>Save</strong>.</li>
+<li>Đợi ~1 phút, mở: <code>https://&lt;tên-tài-khoản&gt;.github.io/minecube/MineCubeTimer.html</code></li>
+<li>Safari → <strong>Chia sẻ</strong> → kéo xuống → <strong>Thêm vào MH chính</strong>.</li>
+</ol>
+<h3>Cách B — Netlify Drop</h3>
+<p><code>app.netlify.com/drop</code> trong Safari → chọn file → nhận link <code>https://….netlify.app/MineCubeTimer.html</code> → Thêm vào MH chính.</p>
+<h3>Cách C — thử nhanh, không host</h3>
+<p>Mở file bằng app <strong>Tệp</strong> → chọn <strong>Safari</strong>. Chạy được ngay nhưng <strong>không thêm được ra màn hình chính</strong> và Safari có thể chặn lưu lịch sử (app sẽ tự hiện cảnh báo).</p>
+<hr>
+<h1>2. Cách dùng</h1>
+<table><thead><tr><th>Thao tác</th><th>Tác dụng</th></tr></thead><tbody><tr><td><strong>Kéo trên khối</strong></td><td>Xoay hướng nhìn (trục ngang + trục dọc). Kéo thì <strong>không</strong> bấm giờ — giữ yên mới bấm</td></tr><tr><td>Giữ 0,3 giây ở bất kỳ đâu</td><td>Đồng hồ <strong>đỏ</strong> (đang giữ) → <strong>xanh lục bảo</strong> (sẵn sàng)</td></tr><tr><td>Thả tay khi đang xanh</td><td>Bắt đầu đếm, đồng hồ <strong>vàng</strong>, màn hình gọn chỉ còn đồng hồ</td></tr><tr><td>Chạm khi đang đếm</td><td>Dừng, lưu lần giải, tự sinh scramble mới</td></tr><tr><td>XÁO TRỘN</td><td>Scramble 20 nước mới</td></tr><tr><td><strong>GIẢI KHỐI</strong></td><td>Mở lưới nhập màu khối thật (xem mục 3)</td></tr><tr><td>LỊCH SỬ</td><td>Xem/sửa/xoá từng lần giải, đặt tên phiên, xuất–nhập <strong>JSON / CSV</strong></td></tr><tr><td>TÚI ĐỒ</td><td>Cấp bậc, huy hiệu, cài đặt âm thanh &amp; chế độ 2 ngón</td></tr></tbody></table>
+<p>Giữ dưới 0,3 giây rồi thả = huỷ. Lần giải ngắn hơn 0,3 giây không được lưu.</p>
+<hr>
+<h1>2b. Đóng app có mất dữ liệu không?</h1>
+<p><strong>Không mất</strong> — trừ đúng một thứ: lần giải đang chạy dở.</p>
+<table><thead><tr><th>Thứ</th><th>Khi đóng app rồi mở lại</th><th>Lưu ở đâu</th></tr></thead><tbody><tr><td>Toàn bộ lần giải, +2/DNF</td><td>✅ còn nguyên</td><td><code>localStorage</code> (ghi ngay sau mỗi lần giải)</td></tr><tr><td>PB, Ao5, Ao12, bộ đếm</td><td>✅ còn nguyên</td><td>tính lại từ danh sách lần giải</td></tr><tr><td>Cấp bậc, huy hiệu đã mở</td><td>✅ còn nguyên</td><td><code>localStorage</code></td></tr><tr><td>Cài đặt âm thanh, chế độ 2 ngón</td><td>✅ còn nguyên</td><td><code>localStorage</code></td></tr><tr><td><strong>Chuỗi scramble đang hiện</strong></td><td>✅ còn nguyên (không bị đổi scramble mới)</td><td><code>localStorage</code></td></tr><tr><td>Tên phiên, các phiên đã lưu</td><td>✅ còn nguyên</td><td><code>localStorage</code></td></tr><tr><td><strong>Lần giải đang đếm dở</strong></td><td>❌ mất — app báo <em>"LẦN GIẢI DỞ ĐÃ MẤT KHI THOÁT APP"</em></td><td>không lưu</td></tr><tr><td>Lịch sử nếu xoá dữ liệu Safari / dùng tab riêng tư</td><td>❌ mất</td><td>—</td></tr><tr><td><strong>Mất mạng / chế độ máy bay</strong></td><td>✅ vẫn mở và bấm giờ bình thường (service worker)</td><td>cache của trình duyệt</td></tr></tbody></table>
+<p>App ghi <code>localStorage</code> ngay sau mỗi thay đổi <strong>và</strong> mỗi lần bạn chuyển app / khoá máy (<code>visibilitychange</code>, <code>pagehide</code>), nên không có chuyện "quên lưu".</p>
+<p>Vì sao lần giải dở không lưu được: web không được chạy nền trên iOS. Khi bạn vuốt về home, Safari bị treo; đồng hồ thực ra không còn đếm. App ghi lại mốc thời gian bằng cả <code>performance.now()</code> <strong>và</strong> giờ hệ thống, nên nếu chỉ chuyển app vài giây rồi quay lại, lần giải vẫn được tính đúng; còn nếu đóng hẳn thì app chủ động báo là lần giải đó bị bỏ, chứ không lưu một con số sai.</p>
+<blockquote>Chỉ bản native (<code>MineCubeTimer/</code> Swift) mới giữ được đồng hồ khi app ở nền — đó là lý do duy nhất đáng kể để dùng bản native.</blockquote>
+<hr>
+<h1>2c. Phiên giải, xuất và nhập dữ liệu (JSON + CSV)</h1>
+<p>Trong <strong>LỊCH SỬ</strong> có 4 nút ở hàng giữa:</p>
+<table><thead><tr><th>Nút</th><th>Việc</th></tr></thead><tbody><tr><td><strong>JSON ↓</strong></td><td>Tải <strong>toàn bộ</strong> dữ liệu: phiên đang mở, các phiên đã lưu, cài đặt, thành tựu, scramble hiện tại</td></tr><tr><td><strong>JSON ↑</strong></td><td>Nhập lại file JSON (hỏi <em>thay thế</em> hay <em>gộp</em>)</td></tr><tr><td><strong>CSV ↓</strong></td><td>Tải bảng phẳng mọi lần giải (kể cả các phiên đã lưu) để mở bằng Excel/Sheets</td></tr><tr><td><strong>CSV ↑</strong></td><td>Nhập file CSV, gộp vào phiên đang mở</td></tr></tbody></table>
+<p><strong>Phiên (session):</strong> mỗi phiên có tên, thời điểm bắt đầu và danh sách lần giải.</p>
+<ul>
+<li><strong>✎ TÊN</strong> — đặt tên phiên (ví dụ "Tối thứ Bảy", "Trước khi đổi khối").</li>
+<li><strong>LƯU PHIÊN</strong> — cất phiên hiện tại vào kho và bắt đầu phiên trống mới.</li>
+<li>Trong <strong>PHIÊN ĐÃ LƯU</strong>: <strong>MỞ</strong> để nạp lại vào màn hình chính, <strong>↓</strong> để xuất riêng phiên đó, <strong>✕</strong> để xoá.</li>
+</ul>
+<p><strong>Định dạng file</strong></p>
+<p><code>JSON</code> (bản 2): <code>app</code>, <code>version</code>, <code>exportedAt</code>, <code>session{name,startedAt,solves[]}</code>, <code>archive[]</code>, <code>settings</code>, <code>unlocks</code>, <code>currentScramble</code>. Mỗi lần giải là <code>{id, raw, penalty:"none"|"plusTwo"|"dnf", scramble, date}</code> — <code>raw</code> luôn là giây gốc, penalty để riêng, nên nhập lại không bị cộng +2 hai lần.</p>
+<p><code>CSV</code>:</p>
+<pre><code>date,seconds,penalty,scramble,session
+2026-12-20T10:00:00.000Z,18.420,none,&quot;R U R&#x27; U&#x27;&quot;,&quot;Tối thứ Bảy&quot;</code></pre>
+<p>Khi nhập, app bỏ qua dòng header, dòng hỏng, và thời gian vô lý (≤0 hoặc &gt;3600 s) thay vì làm sập app. File CSV cũ (4 cột, không có <code>session</code>) vẫn nhập được.</p>
+<p>Lưu ý iOS: file tải về nằm trong <strong>Tệp › Downloads</strong>. Bấm <strong>CSV ↑ / JSON ↑</strong> rồi chọn đúng file đó.</p>
+<hr>
+<h1>2d. Dùng khi KHÔNG có mạng (service worker)</h1>
+<p>App cài một <strong>service worker</strong> (<code>sw.js</code>) nên sau lần mở đầu tiên là dùng được offline:</p>
+<table><thead><tr><th>Tình huống</th><th>Kết quả</th></tr></thead><tbody><tr><td>Mất 4G/wifi, chế độ máy bay</td><td>✅ Mở app bình thường, bấm giờ, lưu lần giải, xuất JSON/CSV đều chạy</td></tr><tr><td>Lần đầu tiên mở app</td><td>Cần mạng <strong>một lần</strong> để tải về và lưu vào cache</td></tr><tr><td>Bạn sửa app trên GitHub</td><td>Mở app lúc có mạng là nhận bản mới ngay (trang HTML luôn ưu tiên tải từ mạng, chỉ lấy cache khi offline)</td></tr></tbody></table>
+<p>Cơ chế: <code>index.html</code> dùng <strong>network-first</strong> (có mạng thì luôn là bản mới nhất), icon/manifest dùng <strong>cache-first</strong> (mở nhanh, cập nhật ngầm).</p>
+<p><strong>Điều kiện:</strong> phải chạy trên <strong>https</strong> (hoặc <code>localhost</code>) — mở bằng <code>file://</code> thì service worker bị chặn, app vẫn chạy nhưng không offline được.</p>
+<p>Khi bạn thay icon hoặc manifest: mở <code>sw.js</code>, đổi <code>const VERSION = "minecube-v1"</code> → <code>"minecube-v2"</code> để trình duyệt xoá cache cũ. (Chỉ thay <code>index.html</code> thì <strong>không cần</strong> đổi.)</p>
+<p>Test tự động: <code>python3 tests/offline_test.py</code> — dựng máy chủ thật, tắt mạng bằng tay, kiểm tra app vẫn mở + vẫn bấm giờ + dữ liệu còn nguyên.</p>
+<hr>
+<h1>3. Trình giải: nhập khối thật của bạn</h1>
+<ol>
+<li>Bấm <strong>GIẢI KHỐI</strong>.</li>
+<li>Chọn màu ở hàng ô phía dưới (Trắng / Đỏ / Xanh lá / Vàng / Cam / Xanh dương).</li>
+<li>Chạm vào từng ô trên lưới để tô cho giống khối bạn đang cầm.</li>
+</ol>
+<p>   Lưới là hình khai triển chuẩn: <strong>U ở trên — L F R B ở giữa — D ở dưới</strong>.</p>
+<ol>
+<li>Chọn <strong>cách giải</strong> ở hàng nút ngay trên nút giải: <strong>CFOP</strong> (mặc định) · <strong>ROUX</strong> · <strong>FMC</strong>.</li>
+<li>Bấm <strong>GIẢI KHỐI NÀY</strong>.</li>
+</ol>
+<ul>
+<li><strong>CFOP</strong>: chữ thập trắng → F2L (4 cặp) → OLL (2 bước) → PLL.</li>
+<li><strong>Roux</strong>: khối trái → khối phải → CMLL (4 góc) → LSE (6 cạnh, chỉ dùng M và U).</li>
+<li><strong>FMC</strong>: chạy cả hai cách, lấy lời giải ngắn hơn rồi huỷ nước thừa ở chỗ nối.</li>
+<li>Mỗi bước có dải nước đi; nước đang tới được tô vàng. Số bước thay đổi (4–10) tuỳ khối.</li>
+<li><strong>▶</strong> tiến một nước, <strong>◀</strong> lùi một nước, <strong>TỰ ĐỘNG</strong> phát liên tục, <strong>✕</strong> thoát.</li>
+<li>Khối 3D xoay đúng từng nước để bạn làm theo trên khối thật.</li>
+</ul>
+<ol>
+<li>Nút <strong>TỪ SCRAMBLE</strong> điền sẵn lưới theo scramble hiện tại (để thử nhanh).</li>
+</ol>
+<p><strong>Không cần nhập đúng hướng khối.</strong> Màu ở ô giữa mỗi mặt quyết định mặt đó là mặt nào, nên khối cầm kiểu gì cũng nhập được.</p>
+<p><strong>Luôn giải từ mặt trắng, trắng úp xuống.</strong> Nếu khối bạn nhập có tâm trắng ở mặt trên (hoặc mặt bên), app tự xoay cả khối về hướng trắng-úp-xuống rồi mới giải — nên mọi lời giải đều bắt đầu bằng chữ thập trắng ở mặt dưới và khối 3D vẽ ra đúng màu bạn đã nhập (trắng vẫn là trắng, không bị đổi sang màu khác).</p>
+<p><strong>Kéo để xoay khối 360°</strong> — kéo ngang và kéo dọc đều xoay được trọn vòng, không bị chặn ở 77° như bản trước.</p>
+<p>Nếu lưới không thể là khối thật, app báo rõ: <em>"Cạnh bị lật"</em>, <em>"Góc bị xoắn"</em>, <em>"Hoán vị lẻ"</em>, <em>"Mỗi màu phải có đúng 9 ô"</em>…</p>
+<h3>Thuật toán — <strong>CFOP</strong> (không còn kiểu từng tầng)</h3>
+<table><thead><tr><th>Bước</th><th>Nội dung</th><th>Trung bình</th></tr></thead><tbody><tr><td><strong>Chữ thập trắng</strong></td><td>Bảng BFS 190 080 trạng thái → tối ưu tuyệt đối</td><td>5,7 nước</td></tr><tr><td><strong>F2L</strong> (4 cặp)</td><td>Ghép <strong>viên góc + viên cạnh</strong> của một ô cùng lúc rồi mới chèn</td><td>~48 nước</td></tr><tr><td><strong>OLL 2 look</strong></td><td>Làm chữ thập vàng (2 thuật toán) → xoay 4 góc vàng lên (Sune/Antisune/H/Pi…)</td><td>~17 nước</td></tr><tr><td><strong>PLL 2 look</strong></td><td>Hoán vị góc rồi hoán vị cạnh (Aa/Ab, Ua/Ub, T, F…)</td><td>~18 nước</td></tr><tr><td><strong>Tổng</strong></td><td></td><td><strong>~90 nước</strong> (bản từng tầng cũ: 119)</td></tr></tbody></table>
+<p>Cách tìm F2L: hai bảng tra dựng sẵn bằng BFS ngay trong máy (36 ms + 24 ms, chỉ dựng một lần):</p>
+<ul>
+<li><strong>Bảng <code>&lt;R,U&gt;</code></strong> — 56 700 trạng thái. Chỉ dùng U và R nên <strong>không bao giờ phá ô đã giải</strong> (bảo toàn luôn cả cạnh chữ thập trong lớp R và ô BR). Đây là đường đi chính.</li>
+<li><strong>Bảng <code>&lt;U,R,F&gt;</code></strong> — 331 776 trạng thái, thêm F để xử lý <strong>cạnh bị lật</strong> (U và R không bao giờ lật cạnh, nên thiếu F là bó tay). Vì F có thể chạm ô FL/BR, thuật toán lấy từ bảng này được <strong>kiểm tra lại trên khối thật</strong> trước khi dùng; nếu nó phá ô khác thì vòng lặp tự làm lại ô đó — nên đôi khi bạn sẽ thấy bước "F2L ô 3" xuất hiện hai lần. Đó là làm lại cho đúng, không phải lỗi.</li>
+</ul>
+<p>Khối 3D trong lời giải vẫn bám đúng từng nước: ▶/◀/TỰ ĐỘNG và nút áp toàn bộ đều chạy trên máy trạng thái thật.</p>
+<h3>Thuật toán — <strong>Roux</strong></h3>
+<p>Roux không làm theo tầng. Nó dựng <strong>hai khối 1×2×3</strong> ở hai bên, rồi giải phần còn lại — và phần còn lại rất gọn vì chỉ dùng <strong>M</strong> (lát giữa) và <strong>U</strong>.</p>
+<table><thead><tr><th>Bước</th><th>Nội dung</th><th>Trung bình</th></tr></thead><tbody><tr><td><strong>FB — khối trái</strong></td><td>Cạnh DL + 2 góc dưới-trái + cạnh FL, BL. Tìm bằng BFS trên <strong>từng mảnh một</strong> (quỹ đạo nhỏ: 24 → 576 trạng thái)</td><td>~9 nước</td></tr><tr><td><strong>SB — khối phải</strong></td><td>Khối đối xứng, chỉ dùng <strong>R, U, M</strong> nên khối trái không bao giờ bị phá. Cặp cuối tìm <strong>hai chiều</strong> (4+5 → 7+8 nước)</td><td>~15 nước</td></tr><tr><td><strong>CMLL — 4 góc cuối</strong></td><td>Sune / Anti-sune để định hướng + A-perm để hoán vị (cả hai đều giữ nguyên hai khối)</td><td>~15 nước</td></tr><tr><td><strong>LSE — 6 cạnh cuối</strong></td><td>Chỉ <strong>M</strong> và <strong>U</strong>, tra bảng 184 320 trạng thái dựng một lần</td><td>~16 nước</td></tr><tr><td><strong>Tổng</strong></td><td></td><td><strong>~57 nước</strong> (CFOP cùng app: ~90)</td></tr></tbody></table>
+<p>Vì sao ít nước hơn: <strong>M</strong> xoay 4 cạnh cùng lúc, còn CFOP chỉ xoay được 2 mảnh mỗi lần. Roux đổi lại khó hơn ở chỗ phải tự dựng khối, không có công thức cố định.</p>
+<p>Một chi tiết dễ sai: <strong>số nước M trong cả lời giải phải là bội của 4</strong>, nếu không thì 4 viên tâm bị xoay chỗ khác và khối vẽ ra trông "đã giải mà vẫn sai". App theo dõi số này suốt quá trình giải và test kiểm tra 100% lời giải.</p>
+<h3>Thuật toán — <strong>FMC</strong></h3>
+<p>FMC = <em>Fewest Moves Challenge</em>: ít nước nhất có thể. App chạy <strong>cả CFOP lẫn Roux</strong> trên cùng khối, giữ lời giải ngắn hơn, rồi quét lại các <strong>chỗ nối giữa hai bước</strong> để huỷ nước triệt tiêu (ví dụ bước trước kết thúc bằng <code>R</code>, bước sau mở đầu bằng <code>R'</code> → cả hai biến mất). Trung bình <strong>~56 nước</strong>, và không bao giờ dài hơn cách tốt hơn trong hai cách.</p>
+<h1>4. Những gì đã kiểm chứng thật (không phải "chắc là được")</h1>
+<h2>Bộ test logic — <code>node tests/run_tests.js</code></h2>
+<p>Test chạy trên <strong>đúng đoạn mã nằm trong app</strong> (tự tách <code>&lt;script&gt;</code> ra), 15 nhóm (~135 mục):</p>
+<pre><code>— 1. Sinh scramble 3×3 theo luật WCA          ✓ 20.000 scramble hợp lệ, 6 mặt phân bố đều
+— 2. Định dạng thời gian kiểu WCA             ✓ 12.349 → 12.34, 125.4 → 2:05.40
+— 3. Hình phạt +2 / DNF                       ✓ 7 mục
+— 4. Ao3 / Ao5 / Ao12 chuẩn WCA               ✓ 10 mục, kể cả 1 DNF bị bỏ và 2 DNF → DNF
+— 5. Kỷ lục và trung bình cả phiên            ✓ 7 mục
+— 6. Mốc mở khoá                              ✓ 7 mục
+— 7. Hình học khối 3D                         ✓ (R U R&#x27; U&#x27;)⁶ = khối giải, mỗi màu luôn 9 nhãn
+— 8. Bộ vẽ 3D khớp tuyệt đối với solver       ✓ 300 chuỗi × 40 nước, 0 sai; chiều 6 mặt đúng chuẩn
+— 9. Nhập 54 nhãn màu → khối                  ✓ 300 lần round-trip khớp tuyệt đối; bắt được khối không thật
+— 10. Bố cục lưới nhập khối (12×9)            ✓ 54 ô, không lặp, đúng vị trí U/L-F-R-B/D
+— 11. Trình giải trên khối bất kỳ              ✓ 3000/3000 giải thành công, TB 89,7 nước (CFOP)
+                                            ✓ 100% bắt đầu bằng chữ thập, có F2L, ≥98% có PLL
+— 12. Nước M (lát giữa)                       ✓ M⁴ = không đổi, lật đúng 4 cạnh, khớp mô hình hình học
+— 13. Roux                                    ✓ 150/150 giải thành công, TB 57,0 nước (dài nhất 75)
+                                            ✓ đủ FB + SB + CMLL + LSE; số nước M luôn ⋮ 4
+— 14. FMC                                     ✓ 40/40, không bao giờ dài hơn cách tốt nhất, có huỷ nước
+— 15. Trắng úp xuống                          ✓ 24 hướng xoay; 120 scramble: giải xong mặt trắng ở dưới</code></pre>
+<h2>Bộ test offline — <code>python3 tests/offline_test.py</code></h2>
+<p>Dựng máy chủ HTTP thật trong tiến trình, đăng ký service worker, <strong>tắt mạng bằng <code>context.set_offline(True)</code></strong> rồi tải lại trang: app vẫn mở từ cache, scramble còn, bấm giờ được, lưu lần giải được, bật mạng lại thì dữ liệu nguyên vẹn — 13 mục, không lỗi JS.</p>
+<h2>Bộ test giao diện — <code>python3 tests/ui_test.py</code></h2>
+<p>Chạy trong <strong>Chromium thật</strong>, khung 390×844 DPR 3 (đúng iPhone 14), cảm ứng + chụp màn hình, 15 nhóm ~110 mục: giữ/thả/chạm, màu đồng hồ, ẩn hiện đúng, nhập khối, tô màu, giải, ▶ ◀ TỰ ĐỘNG, khối 3D khớp máy trạng thái sau mỗi nước, <strong>xuất–nhập JSON và CSV (cả nhánh gộp và thay thế), lưu/mở/xoá phiên, scramble khôi phục y nguyên sau khi tải lại, cảnh báo lần giải dở bị mất, file JSON hỏng không làm sập app</strong>, và <strong>xoay khối 360° không bị chặn</strong>, <strong>bảng HƯỚNG DẪN (7 cách giải, từ điển thuật toán, giải thử scramble)</strong>, <strong>chọn CFOP/ROUX/FMC và giải đúng cách đã chọn (kể cả nước M trong lời giải)</strong>, và <strong>không có lỗi JS nào</strong>.</p>
+<h3>Bốn lỗi thật đã tìm ra và sửa trong bản này</h3>
+<ol>
+<li><strong>Mảng nhãn dán lơ lửng dưới khối</strong> (đúng như ảnh bạn gửi): canvas có kích thước bitmap lệch với khung CSS sau khi text scramble xuống 2 dòng, nên <code>clearRect</code> không xoá hết vùng đệm → phần đáy cũ bị kéo giãn thành mảng lạ. Sửa: đồng bộ kích thước <strong>mỗi frame</strong> + <code>ResizeObserver</code>, và xoá theo đúng kích thước bitmap với transform gốc.</li>
+<li><strong>Khối 3D xoay sai chiều ở ba mặt D, L, B.</strong> Bộ vẽ dùng cùng một chiều quay cho cả 6 mặt, nhưng D/L/B nằm ở phía âm của trục nên chiều kim đồng hồ phải ngược lại. Hậu quả: khối vẽ ra <strong>không khớp chuỗi scramble</strong> (bạn làm theo scramble trên khối thật sẽ ra khác). Đã sửa và thêm test đối chiếu từng mặt với bảng nước đi chuẩn — giờ khối vẽ khớp 100% (test số 8).</li>
+<li><strong>Rò rỉ promise</strong> khi thoát chế độ giải lúc một nước đang quay. Đã thêm <code>cancelPendingTurn()</code>.</li>
+<li><strong>Không xoay được hướng nhìn, và kéo là bị bấm giờ</strong> (bạn báo: "không thể xoay hướng nhìn"). Thật ra bản trước <strong>chưa hề có</strong> thao tác xoay — khối chỉ tự xoay chậm, còn mọi cú chạm đều vào đồng hồ, nên kéo tay là vô tình kích hoạt. Đã thêm: kéo &gt; 10 px = xoay khối (và <strong>huỷ</strong> giữ đồng hồ), giữ yên = bấm giờ; xoay được cả khi bật "giữ 2 ngón" lẫn khi đang xem lời giải.</li>
+</ol>
+<hr>
+<h1>5. Giới hạn thật trên iPhone (nói trước cho rõ)</h1>
+<table><thead><tr><th>Giới hạn</th><th>Vì sao</th><th>Lách được?</th></tr></thead><tbody><tr><td><strong>Không rung</strong></td><td>iOS Safari không cho web gọi API rung</td><td>Không — đây là lý do duy nhất đáng kể để dùng bản native</td></tr><tr><td>Phải host qua https</td><td>Safari chặn localStorage + "Add to Home Screen" với <code>file://</code></td><td>Dùng cách A/B ở mục 1</td></tr><tr><td>Đồng hồ không chạy khi thoát app (lần giải dở bị bỏ, có cảnh báo)</td><td>Giới hạn của web, iOS không cho chạy nền</td><td>Chỉ bản native làm được</td></tr><tr><td>Lời giải CFOP ~90 nước</td><td>Bản 2-look; đôi khi phải làm lại một ô F2L nên dài hơn CFOP chuẩn (~60)</td><td>Chọn <strong>Roux</strong> (~57) hoặc <strong>FMC</strong> (~56) — nhanh hơn hẳn</td></tr><tr><td>Lần đầu giải bằng Roux/FMC chậm hơn</td><td>Bảng LSE 184 320 trạng thái dựng một lần (~0,2 s trên máy tính, lâu hơn trên điện thoại)</td><td>App dựng sẵn lúc rảnh sau khi mở, nên bình thường bạn không thấy chờ</td></tr><tr><td>FMC của app không phải FMC thi đấu</td><td>FMC thật cho 60 phút và cho phép tìm chèn commutator bằng tay; app chỉ so hai cách rồi huỷ nước</td><td>Muốn ít hơn nữa phải làm bằng tay — phần hướng dẫn có giải thích</td></tr></tbody></table>
+<hr>
+<h1>6. Bản native Swift (<code>MineCubeTimer/</code>)</h1>
+<p>Giữ lại cho khi bạn có Mac. Hiện trạng <strong>thật</strong>:</p>
+<table><thead><tr><th>Phần</th><th>Trạng thái</th></tr></thead><tbody><tr><td><code>Models/Solve.swift</code>, <code>Stats.swift</code>, <code>CubeScrambler.swift</code>, <code>SolveStore.swift</code>, <code>Achievement.swift</code></td><td>✅ Xong, test 8 nhóm pass</td></tr><tr><td><code>ViewModels/TimerViewModel.swift</code></td><td>✅ Xong, biên dịch sạch</td></tr><tr><td><code>Views/*</code>, <code>Assets.xcassets</code>, <code>.xcodeproj</code></td><td>❌ Chưa viết</td></tr></tbody></table>
+<p>Cài bằng: mượn máy Mac 10 phút (Apple ID miễn phí → hết hạn 7 ngày), hoặc build trên GitHub Actions rồi ký bằng Sideloadly/AltStore trên Windows.</p>
+<p>Những lỗi trong bản nháp Swift bạn đưa và cách mình sửa: luật chống lặp trục sai, Ao5 không xử lý DNF, không giữ thời gian sau khi dừng, cử chỉ chạm nuốt cú bấm nút, +2/DNF chỉ là String, bấm nhầm 0,05s vẫn lưu, <code>Timer</code> 10 ms gây sai số tích luỹ.</p>
+<hr>
+<h1>7. Thư mục</h1>
+<pre><code>MineCubeTimer/
+├── MineCubeTimer.html          ← APP CHÍNH (mở bằng Safari, hoặc host lên https)
+├── manifest.webmanifest        ← khai báo PWA (tên, màu, icon) — để cùng thư mục
+├── sw.js                       ← service worker: cache để dùng offline (để cùng thư mục)
+├── icon-1024.png               ← icon gốc (App Store / màn hình lớn)
+├── icon-512.png                ← PWA / Android
+├── icon-192.png                ← PWA
+├── icon-180.png                ← icon màn hình chính iPhone (apple-touch-icon)
+├── icon-master.png             ← file gốc 2048×2048 (đã lấp 4 góc bo tròn thành vuông)
+├── README.md                   ← file này
+├── screenshot-iphone.png       ← màn hình chính
+├── screenshot-running.png      ← lúc đang đếm
+├── screenshot-nhap-khoi.png    ← nhập 54 nhãn màu
+├── screenshot-solve.png        ← chế độ giải
+├── screenshot-solve-2.png      ← đang ở bước 2/6
+├── screenshot-history.png      ← lịch sử: phiên, JSON/CSV, kho phiên
+├── screenshot-bag.png          ← túi đồ
+├── screenshot-guide.png        ← hướng dẫn giải + lời giải Roux có giải thích
+├── screenshot-guide-top.png    ← đầu bảng hướng dẫn (chọn cách giải)
+├── screenshot-roux.png         ← đang giải bằng Roux (có nước M)
+├── README.html                 ← chính file này ở dạng HTML (đọc trên điện thoại)
+├── tests/
+│   ├── run_tests.js            ← test logic: `node tests/run_tests.js`
+│   ├── ui_test.py              ← test giao diện: `python3 tests/ui_test.py`
+│   ├── offline_test.py         ← test offline: `python3 tests/offline_test.py`
+│   └── timer_tests.swift       ← test logic bản native
+└── MineCubeTimer/              ← bản native Swift (dừng ở phần logic)</code></pre>
+<h2>Ghi chú bản quyền</h2>
+<p>Sản phẩm độc lập, không liên quan và không dùng tài sản nào của Mojang/Microsoft (Minecraft) hay Spin Master (Rubik's). Toàn bộ mã, đồ hoạ pixel và icon trong thư mục này do mình viết/vẽ mới.</p>
+</div></body></html>
