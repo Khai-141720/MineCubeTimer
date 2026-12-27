@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MineCube Timer — đang mở…</title>
+<!--
+  File này CHỈ để chuyển hướng.
+  Bản thân app nằm ở index.html (cùng thư mục).
+  Giữ file này để những link cũ / icon đã thêm vào màn hình chính từ trước
+  (trỏ tới .../MineCubeTimer.html) không bị lỗi 404.
+-->
+<meta http-equiv="refresh" content="0; url=./index.html">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+  html,body{height:100%;margin:0;background:#14181c;color:#e8ecef;
+    font:600 15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+    display:flex;align-items:center;justify-content:center;text-align:center}
+  a{color:#facc49}
+  .box{padding:24px}
+  .big{font-size:19px;font-weight:900;letter-spacing:1px;color:#facc49;margin-bottom:8px}
+  .dim{color:#8b9aa6;font-size:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="big">MINECUBE TIMER</div>
+  <div>Đang mở app…</div>
+  <div class="dim">Nếu trình duyệt không tự chuyển, bấm <a href="./index.html">vào đây</a>.</div>
+</div>
+<script>
+  try { location.replace("./index.html" + (location.search || "") + (location.hash || "")); }
+  catch (e) { location.href = "./index.html"; }
+</script>
+</body>
+</html>
